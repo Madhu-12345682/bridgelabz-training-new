@@ -1,3 +1,4 @@
+package com.capgemini.training.features.programmingelement;
 class CalculateAverageMarks {
     public static void main(String[] args) {
         String studentName = "Sam";

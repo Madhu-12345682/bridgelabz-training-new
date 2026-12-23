@@ -1,3 +1,4 @@
+package com.capgemini.training.features.programmingelement;
 class DividePens {
     public static void main(String[] args) {
         // Declaring variables

@@ -1,3 +1,4 @@
+package com.capgemini.training.features.programmingelement;
 class CalculateDiscount {
     public static void main(String[] args) {
         // Declaring variables

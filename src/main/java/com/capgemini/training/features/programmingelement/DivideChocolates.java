@@ -1,3 +1,4 @@
+package com.capgemini.training.features.programmingelement;
 import java.util.Scanner;
 class DivideChocolates {
     public static void main(String[] args) {

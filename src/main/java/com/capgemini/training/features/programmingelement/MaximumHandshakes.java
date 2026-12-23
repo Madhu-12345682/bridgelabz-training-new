@@ -1,3 +1,4 @@
+package com.capgemini.training.features.programmingelement;
 import java.util.Scanner;
 
 // Program to calculate maximum possible handshakes

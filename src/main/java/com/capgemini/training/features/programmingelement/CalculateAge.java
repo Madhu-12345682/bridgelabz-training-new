@@ -1,3 +1,4 @@
+package com.capgemini.training.features.programmingelement;
 class CalculateAge {
     public static void main(String[] args) {
         String name = "Harry";

@@ -1,7 +1,9 @@
+package com.capgemini.training.features.programmingelement;
 import java.util.Scanner;
-class QuotientRemainder {
+class SwapNumber {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
+
         // Declaring variables
         int number1;
         int number2;
@@ -12,12 +14,13 @@ class QuotientRemainder {
         System.out.print("Enter second number: ");
         number2 = input.nextInt();
 
-        // Calculating quotient and remainder
-        int quotient = number1 / number2;
-        int remainder = number1 % number2;
+        // Swapping numbers using a temporary variable
+        int temporary = number1;
+        number1 = number2;
+        number2 = temporary;
 
-        // Displaying result
-        System.out.println("The Quotient is " + quotient + " and Remainder is " + remainder + " of two numbers " + number1 + " and " + number2);
+        // Displaying swapped numbers
+        System.out.println("The swapped numbers are " + number1 + " and " + number2);
 
         input.close();
     }

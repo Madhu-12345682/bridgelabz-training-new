@@ -1,3 +1,4 @@
+package com.capgemini.training.features.programmingelement;
 import java.util.Scanner;
 class FahrenheitToCelsius {
     public static void main(String[] args) {
