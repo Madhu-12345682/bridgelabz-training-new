@@ -1,65 +1,84 @@
 package com.capgemini.training.features.methods.level3;
+
 import java.util.Scanner;
+
 public class NumberCheckerDigits {
-    public static int countDigits(int number) {
-        return String.valueOf(number).length();
+    static int countDigits(int number) {
+        number = Math.abs(number);
+        if (number == 0) return 1;
+        int count = 0;
+        while (number > 0) {
+            count++;
+            number /= 10;
+        }
+        return count;
     }
-    public static int[] storeDigits(int number) {
-        String value = String.valueOf(number);
-        int[] digits = new int[value.length()];
-        for (int i = 0; i < value.length(); i++)
-            digits[i] = value.charAt(i) - '0';
+
+    static int[] getDigits(int number) {
+        number = Math.abs(number);
+        int[] digits = new int[countDigits(number)];
+        for (int i = digits.length - 1; i >= 0; i--) {
+            digits[i] = number % 10;
+            number /= 10;
+        }
         return digits;
     }
-    public static boolean isDuck(int[] digits) {
-        for (int i = 0; i < digits.length; i++)
-            if (digits[i] == 0) return true;
+
+    static boolean isDuck(int[] digits) {
+        for (int digit : digits) {
+            if (digit == 0) return true;
+        }
         return false;
     }
-    public static boolean isArmstrong(int number, int[] digits) {
+
+    static boolean isArmstrong(int number, int[] digits) {
         int sum = 0;
-        for (int i = 0; i < digits.length; i++)
-            sum += (int)Math.pow(digits[i], digits.length);
+        for (int digit : digits) {
+            sum += (int)Math.pow(digit, digits.length);
+        }
         return sum == number;
     }
-    public static int[] findLargestTwo(int[] digits) {
-        int largest = Integer.MIN_VALUE, second = Integer.MIN_VALUE;
-        for (int i = 0; i < digits.length; i++) {
-            if (digits[i] > largest) {
+
+    static void findLargestTwo(int[] digits) {
+        int largest = Integer.MIN_VALUE;
+        int second = Integer.MIN_VALUE;
+        for (int digit : digits) {
+            if (digit > largest) {
                 second = largest;
-                largest = digits[i];
-            } else if (digits[i] > second) second = digits[i];
+                largest = digit;
+            } else if (digit > second) {
+                second = digit;
+            }
         }
-        return new int[]{largest, second};
+        System.out.println("Largest Digit: " + largest);
+        System.out.println("Second Largest Digit: " + second);
     }
-    public static int[] findSmallestTwo(int[] digits) {
-        int smallest = Integer.MAX_VALUE, second = Integer.MAX_VALUE;
-        for (int i = 0; i < digits.length; i++) {
-            if (digits[i] < smallest) {
+
+    static void findSmallestTwo(int[] digits) {
+        int smallest = Integer.MAX_VALUE;
+        int second = Integer.MAX_VALUE;
+        for (int digit : digits) {
+            if (digit < smallest) {
                 second = smallest;
-                smallest = digits[i];
-            } else if (digits[i] < second) second = digits[i];
+                smallest = digit;
+            } else if (digit < second) {
+                second = digit;
+            }
         }
-        return new int[]{smallest, second};
+        System.out.println("Smallest Digit: " + smallest);
+        System.out.println("Second Smallest Digit: " + second);
     }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Enter a positive number: ");
+        System.out.print("Enter a number: ");
         int number = sc.nextInt();
-        if (number < 0) {
-            System.out.println("Enter a positive number.");
-        } else {
-            int[] digits = storeDigits(number);
-            int[] largest = findLargestTwo(digits);
-            int[] smallest = findSmallestTwo(digits);
-            System.out.println("Number of digits = " + countDigits(number));
-            System.out.println("Duck number = " + isDuck(digits));
-            System.out.println("Armstrong number = " + isArmstrong(number, digits));
-            System.out.println("Largest digit = " + largest[0]);
-            System.out.println("Second largest digit = " + largest[1]);
-            System.out.println("Smallest digit = " + smallest[0]);
-            System.out.println("Second smallest digit = " + smallest[1]);
-        }
-        sc.close();
+        int[] digits = getDigits(number);
+
+        System.out.println("Digit Count: " + countDigits(number));
+        System.out.println("Duck Number: " + isDuck(digits));
+        System.out.println("Armstrong Number: " + isArmstrong(number, digits));
+        findLargestTwo(digits);
+        findSmallestTwo(digits);
     }
 }

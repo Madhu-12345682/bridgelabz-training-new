@@ -1,73 +1,102 @@
 package com.capgemini.training.features.methods.level3;
+
 import java.util.Scanner;
+
 public class NumberCheckerFactors {
-    public static int[] findFactors(int number) {
+    static int[] findFactors(int number) {
         int count = 0;
-        for (int i = 1; i <= number; i++)
+        for (int i = 1; i <= number; i++) {
             if (number % i == 0) count++;
+        }
+
         int[] factors = new int[count];
         int index = 0;
-        for (int i = 1; i <= number; i++)
-            if (number % i == 0) factors[index++] = i;
+        for (int i = 1; i <= number; i++) {
+            if (number % i == 0) {
+                factors[index] = i;
+                index++;
+            }
+        }
         return factors;
     }
-    public static int findGreatestFactor(int[] factors) {
+
+    static int findGreatestFactor(int[] factors) {
         return factors[factors.length - 1];
     }
-    public static int findSum(int[] factors) {
+
+    static int findSum(int[] factors) {
         int sum = 0;
-        for (int i = 0; i < factors.length; i++) sum += factors[i];
+        for (int i = 0; i < factors.length - 1; i++) {
+            sum += factors[i];
+        }
         return sum;
     }
-    public static long findProduct(int[] factors) {
+
+    static long findProduct(int[] factors) {
         long product = 1;
-        for (int i = 0; i < factors.length; i++) product *= factors[i];
+        for (int factor : factors) product *= factor;
         return product;
     }
-    public static double findProductOfCubes(int[] factors) {
+
+    static double findCubeProduct(int[] factors) {
         double product = 1;
-        for (int i = 0; i < factors.length; i++)
-            product *= Math.pow(factors[i], 3);
+        for (int factor : factors) {
+            product *= Math.pow(factor, 3);
+        }
         return product;
     }
-    public static int findProperFactorSum(int[] factors) {
-        int sum = 0;
-        for (int i = 0; i < factors.length - 1; i++) sum += factors[i];
-        return sum;
+
+    static boolean isPerfect(int number, int sum) {
+        return sum == number;
     }
-    public static int factorial(int number) {
+
+    static boolean isAbundant(int number, int sum) {
+        return sum > number;
+    }
+
+    static boolean isDeficient(int number, int sum) {
+        return sum < number;
+    }
+
+    static int factorial(int number) {
         int result = 1;
         for (int i = 1; i <= number; i++) result *= i;
         return result;
     }
-    public static boolean isStrong(int number) {
-        int temp = number, sum = 0;
+
+    static boolean isStrong(int number) {
+        int temp = number;
+        int sum = 0;
         while (temp > 0) {
             sum += factorial(temp % 10);
             temp /= 10;
         }
         return sum == number;
     }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter a positive number: ");
         int number = sc.nextInt();
+
         if (number <= 0) {
             System.out.println("Enter a positive number.");
-        } else {
-            int[] factors = findFactors(number);
-            System.out.print("Factors: ");
-            for (int i = 0; i < factors.length; i++) System.out.print(factors[i] + " ");
-            int properSum = findProperFactorSum(factors);
-            System.out.println("\nGreatest factor = " + findGreatestFactor(factors));
-            System.out.println("Sum of factors = " + findSum(factors));
-            System.out.println("Product of factors = " + findProduct(factors));
-            System.out.println("Product of cubes = " + findProductOfCubes(factors));
-            System.out.println("Perfect number = " + (properSum == number));
-            System.out.println("Abundant number = " + (properSum > number));
-            System.out.println("Deficient number = " + (properSum < number));
-            System.out.println("Strong number = " + isStrong(number));
+            return;
         }
-        sc.close();
+
+        int[] factors = findFactors(number);
+        int sum = findSum(factors);
+
+        System.out.print("Factors: ");
+        for (int factor : factors) System.out.print(factor + " ");
+
+        System.out.println("\nGreatest Factor: " + findGreatestFactor(factors));
+        System.out.println("Sum of Proper Factors: " + sum);
+        System.out.println("Product of Factors: " + findProduct(factors));
+        System.out.println("Product of Cubes of Factors: " + findCubeProduct(factors));
+        System.out.println("Perfect Number: " + isPerfect(number, sum));
+        System.out.println("Abundant Number: " + isAbundant(number, sum));
+        System.out.println("Deficient Number: " + isDeficient(number, sum));
+        System.out.println("Strong Number: " + isStrong(number));
     }
 }

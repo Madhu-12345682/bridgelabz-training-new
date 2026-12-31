@@ -1,37 +1,46 @@
 package com.capgemini.training.features.methods.level3;
+
 public class FootballTeamHeight {
-    public static int[] generateHeights() {
-        int[] heights = new int[11];
-        for (int i = 0; i < heights.length; i++)
+    static int[] heights = new int[11];
+
+    static void generateHeights() {
+        for (int i = 0; i < heights.length; i++) {
             heights[i] = (int)(Math.random() * 101) + 150;
-        return heights;
+        }
     }
-    public static int findSum(int[] heights) {
+
+    static int findSum() {
         int sum = 0;
-        for (int i = 0; i < heights.length; i++) sum += heights[i];
+        for (int height : heights) sum += height;
         return sum;
     }
-    public static double findMean(int[] heights) {
-        return (double)findSum(heights) / heights.length;
+
+    static double findMean() {
+        return (double)findSum() / heights.length;
     }
-    public static int findShortest(int[] heights) {
+
+    static int findShortest() {
         int shortest = heights[0];
-        for (int i = 1; i < heights.length; i++)
-            if (heights[i] < shortest) shortest = heights[i];
+        for (int height : heights) {
+            if (height < shortest) shortest = height;
+        }
         return shortest;
     }
-    public static int findTallest(int[] heights) {
+
+    static int findTallest() {
         int tallest = heights[0];
-        for (int i = 1; i < heights.length; i++)
-            if (heights[i] > tallest) tallest = heights[i];
+        for (int height : heights) {
+            if (height > tallest) tallest = height;
+        }
         return tallest;
     }
+
     public static void main(String[] args) {
-        int[] heights = generateHeights();
-        System.out.print("Player heights: ");
-        for (int i = 0; i < heights.length; i++) System.out.print(heights[i] + " ");
-        System.out.println("\nShortest height = " + findShortest(heights) + " cm");
-        System.out.println("Tallest height = " + findTallest(heights) + " cm");
-        System.out.println("Mean height = " + findMean(heights) + " cm");
+        generateHeights();
+        System.out.println("Player Heights:");
+        for (int height : heights) System.out.println(height + " cm");
+        System.out.println("Mean Height: " + findMean() + " cm");
+        System.out.println("Shortest Height: " + findShortest() + " cm");
+        System.out.println("Tallest Height: " + findTallest() + " cm");
     }
 }
